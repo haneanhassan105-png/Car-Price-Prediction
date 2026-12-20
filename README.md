@@ -99,9 +99,7 @@ Car-Price-Prediction/
 │   └── car_price_model.pkl
 │
 ├── app.py
-├── inspect_data.py
-├── Car_Price_Prediction.ipynb
-├── Car_Price_Prediction_App.ipynb
+├── Car_Price_Prediction_organized.ipynb
 ├── requirements.txt
 ├── .gitignore
 ├── README.md
