@@ -16,6 +16,8 @@ The dataset contains 5,997 records and 10 columns, including:
 - Engine Capacity
 - Kilometers Run
 - Car Price
+- Car Age
+- Car Title
 
 ## Technologies Used
 - Python
@@ -40,16 +42,19 @@ Several regression algorithms were tested and compared:
 The selected model is Random Forest Regressor with 200 trees and a maximum depth of 15.
 
 ## Model Evaluation
+
 The final model achieved the following results on the test set:
 
 | Metric | Result |
 |---|---:|
 | R² Score | 0.6856 |
-| MAE | 643,532.85 Tk |
-| RMSE | 3,236,869.96 Tk |
+| MAE | 643,532.85 BDT |
+| RMSE | 3,236,869.96 BDT |
 
 ## Application
-A Streamlit web application allows users to enter car specifications and receive an estimated car price.
+A Streamlit web application allows users to enter seven car specifications and receive an estimated car price.
+
+The application displays predicted prices in Bangladeshi Taka (BDT).
 
 ## How to Run the Project
 
@@ -68,7 +73,7 @@ cd Car-Price-Prediction
 3. Install the required libraries:
 
 ```bash
-pip install pandas numpy scikit-learn streamlit joblib matplotlib seaborn
+pip install -r requirements.txt
 ```
 
 4. Run the application:
@@ -88,15 +93,20 @@ Car-Price-Prediction/
 ├── models/
 │   └── car_price_model.pkl
 │
+├── .devcontainer/
+│   └── devcontainer.json
+│
 ├── Car_Price_Prediction.ipynb
 ├── Car_Price_Prediction_App.ipynb
 ├── inspect_data.py
 ├── app.py
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
 ## Currency Note
-The dataset uses Bangladeshi Taka (BDT), so predicted prices are displayed in Tk.
+The original dataset uses Bangladeshi Taka (BDT). All predicted prices are displayed in BDT.
 
 ## Disclaimer
 This project is developed for educational purposes. Predicted prices are estimates and may differ from actual market prices.
