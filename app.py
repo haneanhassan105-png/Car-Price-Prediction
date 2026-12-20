@@ -2,7 +2,6 @@
 import streamlit as st
 import pandas as pd
 import joblib
-import requests
 
 # Page Configuration
 st.set_page_config(
@@ -99,12 +98,6 @@ with col2:
 
 st.divider()
 
-# Currency Selection
-currency = st.selectbox(
-    "Choose Display Currency",
-    ["BDT - Bangladeshi Taka", "EGP - Egyptian Pound"]
-)
-
 # Prediction
 if st.button("Predict Price 🚀"):
 
@@ -122,42 +115,9 @@ if st.button("Predict Price 🚀"):
 
     st.markdown("### Estimated Car Price")
 
-    if currency == "BDT - Bangladeshi Taka":
+    st.success(f"৳ {predicted_price:,.2f} BDT")
 
-        st.success(f"৳ {predicted_price:,.2f}")
-        st.caption("Currency: Bangladeshi Taka (BDT)")
-
-    else:
-        try:
-            response = requests.get(
-                "https://open.er-api.com/v6/latest/BDT",
-                timeout=10
-            )
-
-            response.raise_for_status()
-            exchange_data = response.json()
-
-            if exchange_data["result"] != "success":
-                raise ValueError("Exchange rate unavailable")
-
-            exchange_rate = exchange_data["rates"]["EGP"]
-
-            egyptian_price = predicted_price * exchange_rate
-
-            st.success(f"{egyptian_price:,.2f} EGP")
-
-            st.caption(
-                f"1 BDT = {exchange_rate:.4f} EGP"
-            )
-
-            st.caption(
-                "Converted from Bangladeshi Taka to Egyptian Pound."
-            )
-
-        except Exception:
-            st.error(
-                "Could not get the exchange rate. Please try again."
-            )
+    st.caption("Currency: Bangladeshi Taka (BDT)")
 
 st.divider()
 
